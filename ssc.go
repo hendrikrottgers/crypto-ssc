@@ -9,7 +9,7 @@ import (
 	"io"
 )
 
-func encrypt(text, key string) (string, error) {
+func Encrypt(text, key string) (string, error) {
 	// convert string to bytes
 	textByte, keyByte := []byte(text), []byte(key)
 	if len(keyByte) != 16 && len(keyByte) != 24 && len(keyByte) != 32 {
@@ -35,7 +35,7 @@ func encrypt(text, key string) (string, error) {
 	return hex.EncodeToString(ciphertext), nil
 }
 
-func decrypt(ciphertextHex, key string) (string, error) {
+func Decrypt(ciphertextHex, key string) (string, error) {
 	// convert string to bytes
 	ciphertextHexByte, keyByte := []byte(ciphertextHex), []byte(key)
 	if len(keyByte) != 16 && len(keyByte) != 24 && len(keyByte) != 32 {
